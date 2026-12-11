@@ -1,0 +1,18 @@
+{
+  "name": "grounded",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Chat with your documents. Answers only what it can cite.",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter @grounded/api --filter @grounded/web dev",
+    "build": "pnpm --filter @grounded/web build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter @grounded/api test",
+    "db:migrate": "pnpm --filter @grounded/api db:migrate",
+    "db:generate": "pnpm --filter @grounded/api db:generate"
+  }
+}

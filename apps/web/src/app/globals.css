@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/* The accent is reserved for evidence and the primary action. System fonts only: the CSP allows no font host. */
+:root {
+  color-scheme: light dark;
+
+  --paper: oklch(0.985 0.004 85);
+  --surface: oklch(1 0 0);
+  --sunken: oklch(0.963 0.005 85);
+  --ink: oklch(0.22 0.01 80);
+  --ink-soft: oklch(0.43 0.01 80);
+  --ink-faint: oklch(0.55 0.01 80);
+  --rule: oklch(0.905 0.006 85);
+  --rule-strong: oklch(0.82 0.008 85);
+  --accent: oklch(0.43 0.085 165);
+  --accent-soft: oklch(0.95 0.032 165);
+  --accent-contrast: oklch(0.99 0.005 165);
+  --warn: oklch(0.48 0.1 70);
+  --warn-soft: oklch(0.955 0.04 85);
+  --danger: oklch(0.5 0.16 27);
+  --danger-soft: oklch(0.955 0.025 27);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: oklch(0.19 0.006 85);
+    --surface: oklch(0.225 0.007 85);
+    --sunken: oklch(0.165 0.006 85);
+    --ink: oklch(0.93 0.006 85);
+    --ink-soft: oklch(0.76 0.008 85);
+    --ink-faint: oklch(0.62 0.008 85);
+    --rule: oklch(0.29 0.008 85);
+    --rule-strong: oklch(0.4 0.01 85);
+    --accent: oklch(0.8 0.1 165);
+    --accent-soft: oklch(0.3 0.045 165);
+    --accent-contrast: oklch(0.18 0.02 165);
+    --warn: oklch(0.83 0.11 80);
+    --warn-soft: oklch(0.3 0.04 80);
+    --danger: oklch(0.77 0.13 25);
+    --danger-soft: oklch(0.3 0.05 25);
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", Charter, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  /* react-markdown emits bare elements, so they are styled by tag instead of with utility classes. */
+  .parsed-page {
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    overflow-wrap: anywhere;
+  }
+
+  .parsed-page > * + * {
+    margin-top: 0.75rem;
+  }
+
+  .parsed-page :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .parsed-page ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+
+  .parsed-page ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+
+  .parsed-page blockquote {
+    border-left: 2px solid var(--rule-strong);
+    padding-left: 0.75rem;
+  }
+
+  .parsed-page hr {
+    border-color: var(--rule);
+  }
+
+  .parsed-page :is(code, pre) {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+  }
+
+  .parsed-page pre {
+    overflow-x: auto;
+    white-space: pre-wrap;
+  }
+
+  .parsed-page table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: normal;
+  }
+
+  .parsed-page :is(th, td) {
+    border: 1px solid var(--rule);
+    padding: 0.3rem 0.5rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .parsed-page th {
+    background: var(--sunken);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .parsed-page [data-quoted] {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  .parsed-page :is(p, li)[data-quoted] {
+    border-radius: 0.125rem;
+    box-shadow:
+      -0.375rem 0 0 var(--accent-soft),
+      0.375rem 0 0 var(--accent-soft);
+  }
+}
