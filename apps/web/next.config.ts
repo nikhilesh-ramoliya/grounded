@@ -2,7 +2,13 @@ import path from "node:path";
 import type { NextConfig } from "next";
 
 // The browser only talks to this server, so the session cookie is first-party and no CORS is needed.
-const API_URL = process.env.API_INTERNAL_URL ?? "http://localhost:4000";
+// Render's private-network address is host:port. Local and public URLs already include a scheme.
+function apiUrl(): string {
+  const raw = process.env.API_INTERNAL_URL ?? "http://localhost:4000";
+  return /^https?:\/\//.test(raw) ? raw : `http://${raw}`;
+}
+
+const API_URL = apiUrl();
 
 const isDev = process.env.NODE_ENV !== "production";
 

@@ -10,7 +10,7 @@ const SHUTDOWN_GRACE_MS = 8_000;
 
 function listen(): Promise<Server> {
   return new Promise((resolve, reject) => {
-    const server = createApp().listen(config.PORT);
+    const server = createApp().listen(config.PORT, "0.0.0.0");
     server.once("listening", () => resolve(server));
     server.once("error", reject);
   });
