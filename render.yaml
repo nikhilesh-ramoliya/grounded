@@ -1,49 +1,21 @@
-# Web is public. The API stays on the private network and also runs the ingestion worker.
-# Postgres is internal-only. GEMINI_API_KEY is entered in the Render Dashboard, not here.
+# One free web service. Next and the API share the container.
+# DATABASE_URL is the Neon direct connection string. GEMINI_API_KEY is set in the dashboard.
 
 services:
   - type: web
-    name: grounded-web
+    name: grounded
     runtime: docker
     plan: free
     region: oregon
-    dockerfilePath: apps/web/Dockerfile
+    dockerfilePath: ./Dockerfile
     dockerContext: .
-    healthCheckPath: /
+    healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
-      - key: API_INTERNAL_URL
-        fromService:
-          name: grounded-api
-          type: pserv
-          property: hostport
-
-  - type: pserv
-    name: grounded-api
-    runtime: docker
-    plan: 0.5c-512mb
-    region: oregon
-    dockerfilePath: apps/api/Dockerfile
-    dockerContext: .
-    envVars:
-      - key: NODE_ENV
-        value: production
-      - key: PORT
-        value: "10000"
       - key: COOKIE_SECURE
         value: "true"
       - key: DATABASE_URL
-        fromDatabase:
-          name: grounded-db
-          property: connectionString
+        sync: false
       - key: GEMINI_API_KEY
         sync: false
-
-databases:
-  - name: grounded-db
-    databaseName: grounded
-    postgresMajorVersion: "17"
-    plan: free
-    region: oregon
-    ipAllowList: []
