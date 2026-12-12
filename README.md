@@ -57,4 +57,4 @@ More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 Built with Claude Code. [AGENT.md](AGENT.md), which `CLAUDE.md` imports, holds the rules for every change. The tests pin the server-side invariants.
 
-**Where the AI was wrong:** the code that re-checks an answer's sources locked rows in the opposite order from delete. When both ran at once, Postgres raised `40P01 deadlock detected`. The tests passed because none ran them together. An independent review caught it, and a new test reproduced the deadlock before the fix.
+**Where the AI was wrong:** the first plan the AI wrote used Ollama with local models, because I had no API key. The plan did not work properly. Local models were slow and their output was poor. I caught it when it failed and asked for Gemini, which has free credits for testing.
